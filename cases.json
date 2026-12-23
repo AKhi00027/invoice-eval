@@ -1,0 +1,146 @@
+[
+  {
+    "id": "S01",
+    "slice": "simple",
+    "text": "Invoice for two office chairs at INR 2,150 each. Amount due now is INR 4,300.",
+    "expected_paise": 430000
+  },
+  {
+    "id": "S02",
+    "slice": "simple",
+    "text": "Please pay ₹1,205.50 today for the pantry delivery. This includes a packing fee of ₹25.50.",
+    "expected_paise": 120550
+  },
+  {
+    "id": "S03",
+    "slice": "simple",
+    "text": "Cycle repair invoice. Labour costs Rs. 600 and parts cost Rs. 249. The balance due is Rs. 849.",
+    "expected_paise": 84900
+  },
+  {
+    "id": "S04",
+    "slice": "simple",
+    "text": "A payment of INR 18,900 is due on receipt for the training room. INR 900 of this covers equipment rental.",
+    "expected_paise": 1890000
+  },
+  {
+    "id": "S05",
+    "slice": "simple",
+    "text": "The courier bill includes ₹90 for delivery and ₹12.05 for insurance. Total payable now is ₹102.05.",
+    "expected_paise": 10205
+  },
+  {
+    "id": "S06",
+    "slice": "simple",
+    "text": "Current amount due for the annual hosting plan is Rs. 1,20,000. The price includes Rs. 15,000 for maintenance.",
+    "expected_paise": 12000000
+  },
+  {
+    "id": "D01",
+    "slice": "discount",
+    "text": "The printer was listed at ₹8,500. After a ₹650 coupon, the amount due today is ₹7,850.",
+    "expected_paise": 785000
+  },
+  {
+    "id": "D02",
+    "slice": "discount",
+    "text": "Pay INR 999 now for the weekend course. The original price of INR 1,499 has been reduced by INR 500.",
+    "expected_paise": 99900
+  },
+  {
+    "id": "D03",
+    "slice": "discount",
+    "text": "Stationery subtotal Rs. 720.50. Your balance due is Rs. 648.45 after a trade discount of Rs. 72.05.",
+    "expected_paise": 64845
+  },
+  {
+    "id": "D04",
+    "slice": "discount",
+    "text": "A loyalty voucher covered the full ₹450 laundry bill. Amount payable today is ₹0.00.",
+    "expected_paise": 0
+  },
+  {
+    "id": "D05",
+    "slice": "discount",
+    "text": "The workshop fee is INR 3,600 before discounts. The invoice requires payment of INR 2,880 now, including a reduction of INR 720.",
+    "expected_paise": 288000
+  },
+  {
+    "id": "D06",
+    "slice": "discount",
+    "text": "The revised balance due is Rs. 1,250.75 for the flower delivery. The original bill of Rs. 1,500.75 included a delivery fee of Rs. 250 that was waived.",
+    "expected_paise": 125075
+  },
+  {
+    "id": "P01",
+    "slice": "part-paid",
+    "text": "The laptop repair total was INR 5,200. We received INR 2,000 in advance. The outstanding payment due now is INR 3,200.",
+    "expected_paise": 320000
+  },
+  {
+    "id": "P02",
+    "slice": "part-paid",
+    "text": "Please pay the remaining ₹350 for the catering order today. Your deposit of ₹9,650 was applied to the ₹10,000 bill.",
+    "expected_paise": 35000
+  },
+  {
+    "id": "P03",
+    "slice": "part-paid",
+    "text": "For a tailoring order of Rs. 2,750, the balance due at pickup today is Rs. 1,750. A deposit of Rs. 1,000 has already cleared.",
+    "expected_paise": 175000
+  },
+  {
+    "id": "P04",
+    "slice": "part-paid",
+    "text": "The furniture invoice is INR 1,50,000. After two payments of INR 60,000 each, the balance payable now is INR 30,000.",
+    "expected_paise": 3000000
+  },
+  {
+    "id": "P05",
+    "slice": "part-paid",
+    "text": "The print shop received ₹800 against a bill of ₹800.50. The amount still due is ₹0.50.",
+    "expected_paise": 50
+  },
+  {
+    "id": "P06",
+    "slice": "part-paid",
+    "text": "The instalment due today is Rs. 3,000 for the design project. Of the Rs. 12,000 fee, Rs. 5,000 has been paid and Rs. 4,000 is due next month.",
+    "expected_paise": 300000
+  },
+  {
+    "id": "M01",
+    "slice": "missing",
+    "text": "The draft photography invoice lists a session fee of INR 6,000 and travel costs of INR 650. The final amount payable awaits approval.",
+    "expected_paise": null
+  },
+  {
+    "id": "M02",
+    "slice": "missing",
+    "text": "We received ₹400 towards the original ₹1,200 bill for shoes. The revised balance is not shown.",
+    "expected_paise": null
+  },
+  {
+    "id": "M03",
+    "slice": "missing",
+    "text": "Your next rental instalment of Rs. 2,300 falls due next month. The last receipt was for Rs. 2,100.",
+    "expected_paise": null
+  },
+  {
+    "id": "M04",
+    "slice": "missing",
+    "text": "The estimate for packaging lists INR 85 per carton and INR 15 per label. The final quantity is pending.",
+    "expected_paise": null
+  },
+  {
+    "id": "M05",
+    "slice": "missing",
+    "text": "Printing order subtotal ₹2,500 with a coupon worth ₹150. The amount due field was left blank.",
+    "expected_paise": null
+  },
+  {
+    "id": "M06",
+    "slice": "missing",
+    "text": "The cancelled event invoice showed Rs. 9,250 due. A refund of Rs. 1,000 is being processed and the replacement invoice has not arrived.",
+    "expected_paise": null
+  }
+]
