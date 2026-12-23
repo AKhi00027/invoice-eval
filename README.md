@@ -1,14 +1,20 @@
 # Invoice Eval
 
-Can a model distinguish the balance due from the original bill? An invoice for ₹10,000 may have only ₹350 left to pay.
+**Would you approve automated invoice entry?** In [case P02](cases.json), the original bill was ₹10,000 and the balance was ₹350. The model returned ₹10,000.
 
-The benchmark checks 24 synthetic invoices with discounts, deposits and missing balances. It compares a simple rule with two prompts for FLAN-T5 Small, and separates wrong amounts from invalid responses and requests for review.
+![On 24 synthetic invoices, the largest amount rule got 6 correct, the direct prompt 1, and the explicit prompt 4.](cases.svg)
 
-[Cases](cases.json) · [Scoring](scoring.py) · [Model runs](https://github.com/AKhi00027/invoice-eval/actions/workflows/model.yml) · [Portfolio](https://github.com/AKhi00027)
+**Decision · Keep human review.** The explicit prompt eliminated three invalid outputs, yet both prompts returned 20 wrong amounts. A narrow [field rule](review.py) suggested nine correct balances and sent 15 cases for review on this sample.
+
+[Full report](RESULTS.md) · [Raw predictions](predictions.json) · [Model run](https://github.com/AKhi00027/invoice-eval/actions/runs/51252125983) · [Design](DESIGN.md) · [Portfolio](https://github.com/AKhi00027)
+
+## Reproduce the results
+
+Run from the repository root with Python 3.11+. Replay needs no packages, model download or API key.
 
 ```sh
+python3 report.py predictions.json
 python3 -m unittest discover
-python3 report.py
 ```
 
-The offline check needs Python 3.11+ only. To generate new predictions, run the [CPU workflow](.github/workflows/model.yml) or follow its installation steps locally and run `python3 infer.py` and `python3 report.py fresh.json`. No customer records, real transactions or paid API keys are involved.
+The [CPU workflow](.github/workflows/model.yml) ran FLAN-T5 Small with two prompts on 24 synthetic invoice texts. No payment was made. This experiment measures extraction from text. OCR and real invoices are outside its scope.

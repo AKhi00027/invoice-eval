@@ -1,0 +1,23 @@
+name: Verify invoice results
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check scoring and reproduce the published evidence
+        run: |
+          python -m unittest discover -v
+          python report.py predictions.json >> "$GITHUB_STEP_SUMMARY"

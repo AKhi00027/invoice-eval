@@ -7,6 +7,8 @@ from pathlib import Path
 
 from infer import MODEL, PROMPTS, REVISION, ROOT
 from scoring import baseline, score
+from chart import chart
+from review import review_queue
 
 
 def display(answer):
@@ -50,6 +52,14 @@ def render(cases, data=None):
             cells.append(f"{sum(row['outcome'] == 'correct' for row in rows)}/{len(rows)}")
         lines.append(f"| {display(group)} | " + " | ".join(cells) + " |")
 
+    result = review_queue(cases)
+    lines += ["", "## Separate field rule", "",
+              "Suggest a value only beside one recognised balance label. Send all other cases for review.",
+              "", f"- Correct suggestions · {len(result['correct'])}",
+              f"- Wrong suggestions · {len(result['wrong'])}",
+              f"- Review queue · {len(result['review'])} of {len(cases)}",
+              "", "Review IDs · " + ", ".join(map(display, result["review"])),
+              "", "A review is unscored. Coverage and correctness are reported separately."]
     lines += ["", "## Individual predictions", "",
               "Expected amounts are in rupees. A check mark means an exact match after parsing.", "",
               "| ID | Expected | " + " | ".join(reports) + " |", "| --- | ---: |" + " --- |" * len(reports)]
@@ -60,7 +70,7 @@ def render(cases, data=None):
         for r in reports.values():
             row = r["rows"][i]
             flag = "✓" if row["outcome"] == "correct" else row["outcome"].replace("_", " ")
-            cells.append(f"{display(row['answer']) or '(empty)'} · {flag}")
+            cells.append(f"{display(row['answer']).strip() or '(empty)'} · {flag}")
         lines.append(f"| {display(case['id'])} | {expected} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -68,7 +78,10 @@ def render(cases, data=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("predictions", nargs="?", type=Path)
+    parser.add_argument("--chart", type=Path, help="Also export the case chart as SVG")
     args = parser.parse_args()
     corpus = json.loads((ROOT / "cases.json").read_text(encoding="utf-8"))
     result = json.loads(args.predictions.read_text(encoding="utf-8")) if args.predictions else None
+    if args.chart:
+        args.chart.write_text(chart(evaluate(corpus, result)), encoding="utf-8")
     print(render(corpus, result))
